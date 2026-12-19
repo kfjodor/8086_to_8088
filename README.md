@@ -23,6 +23,8 @@ While the Intel 8086 and Intel 8088 share an identical internal 16-bit architect
 
 All latching and bidirectional buffering are synthesized inside the CPLD macrocells and tri-state I/O pins:
 
+![Routing](./assets/routing.png)
+
 ### A. 20-Bit Address & `BHE#/S7` Demultiplexing Latch
 * **Cycle Start Detection (`T1`):** In Maximum Mode, the beginning of a bus cycle (`T1`) is detected on the clock edge where status lines `S2:S0` transition from Passive (`111`) to an active bus state (`000–110`).
 * **Latching `BHE#/S7` (Pin 34):** On the 8086, Pin 34 carries **`BHE#`** exclusively during **`T1`** and switches to status bit **`S7`** (always `1` on the 8086) during **`T2–T4`**. If `BHE#` were evaluated combinatorially after `T1`, it would appear inactive (`1`) during data phases. Therefore, the CPLD samples and latches Pin 34 (`bhe_n_latch`) strictly at **`T1`** alongside the 20-bit address (`{A19:A16, AD15:AD0}`) and holds this latched value for the entire bus cycle.
